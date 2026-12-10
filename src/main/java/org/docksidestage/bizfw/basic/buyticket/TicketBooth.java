@@ -34,7 +34,7 @@ package org.docksidestage.bizfw.basic.buyticket;
 // 今の仕事でしか得られないものもある。それを得られる内に得ておく。
 // 今目の前の仕事を最大限やること、最大限って実は大変。
 //
-// TODO matsumoto [読み物課題] まず何より、目の前の道具を使いこなしてください by jflute (2026/11/26)
+// TODO done matsumoto [読み物課題] まず何より、目の前の道具を使いこなしてください by jflute (2026/11/26)
 // https://jflute.hatenadiary.jp/entry/20180223/mastercurrent
 //
 // 悩む時間がもったいない、という考え方。
@@ -44,7 +44,7 @@ package org.docksidestage.bizfw.basic.buyticket;
 // o 終わりにするスピード (インプット深堀りする時間を入れ込められるように)
 // o システム全体の仕組みやビジネスの把握度 (範囲の広さ)
 //
-// TODO matsumoto [読み物課題]プライベートで一切勉強しなくても優秀になる七つのコツ by jflute (2026/11/26)
+// TODO done matsumoto [読み物課題]プライベートで一切勉強しなくても優秀になる七つのコツ by jflute (2026/11/26)
 // https://jflute.hatenadiary.jp/entry/20180911/outofprivate
 //
 // $深堀りってどこまで？ (まつもとさんの特徴からすると、どこまで深ぼっちゃう)
