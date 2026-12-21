@@ -225,20 +225,30 @@ public class Step05ClassTest extends PlainTestCase {
         // TODO matsumoto まだTicketの複数日数対応は途中ですかね？ by jflute (2026/11/08)
         // (テストはできてて、Ticket自体の修正はまだ？)
         // your confirmation code here
+        // コメントを階層構造にしたいかも？
+        // 1日分
         TicketBooth booth = new TicketBooth();
         Ticket oneDayPassport = booth.buyOneDayPassport(10000);
+        // test
         log(oneDayPassport.getDisplayPrice()); // should be same as one-day price
         log(oneDayPassport.isAlreadyIn()); // should be false
         oneDayPassport.doInPark();
         log(oneDayPassport.isAlreadyIn()); // should be true
+
+        // 2日分
         TicketBooth booth2 = new TicketBooth();
         Ticket twoDayPassport = booth2.buyTwoDayPassport(20000).getTicket();
         log(twoDayPassport.getDisplayPrice()); // should be same as two-day price
+        // test
         log(twoDayPassport.isAlreadyIn()); // should be false
         twoDayPassport.doInPark();
-        log(twoDayPassport.isAlreadyIn()); // should be false <- 今回は1回目なのでfalse
+        log(twoDayPassport.isAlreadyIn()); // should be true
+        twoDayPassport.doOutPark();
+        log(twoDayPassport.isAlreadyIn()); // should be false
         twoDayPassport.doInPark();
-        log(twoDayPassport.isAlreadyIn()); // should be true <- 今回は2回目なのでtrue
+        log(twoDayPassport.isAlreadyIn()); // should be true
+        twoDayPassport.doOutPark();
+        log(twoDayPassport.isAlreadyIn()); // should be false
     }
 
     /**

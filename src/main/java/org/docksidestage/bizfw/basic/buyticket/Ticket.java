@@ -44,6 +44,14 @@ public class Ticket {
         alreadyIn = true;
     }
 
+    // TODO jflute doOutParkにして明示的に呼び出すようにしたが、そもそも何か回数としてカウントして管理した方が良かったりする？ by r.matsumoto (2026/12/22)
+    public void doOutPark() {
+        if (!alreadyIn) {
+            throw new IllegalStateException("Yet in park by this ticket: displayedPrice=" + displayPrice);
+        }
+        alreadyIn = false;
+    }
+
     // ===================================================================================
     //                                                                            Accessor
     //                                                                            ========
