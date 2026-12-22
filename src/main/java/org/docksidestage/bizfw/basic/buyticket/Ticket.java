@@ -40,6 +40,7 @@ public class Ticket {
         selectTicket(displayPrice);
     }
 
+    // 本当はTicketBoothで購入した方がいいかも？今は時間がないのでTicket内で。循環するような書き方になりそうで整理するのに時間かかりそう。
     private void selectTicket(int displayPrice) {
         if (displayPrice < TicketBooth.ONE_DAY_PRICE) {
             throw new TicketBooth.TicketShortMoneyException("Short money: " + displayPrice);

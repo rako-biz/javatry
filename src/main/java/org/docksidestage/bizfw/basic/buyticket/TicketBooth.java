@@ -74,7 +74,7 @@ public class TicketBooth {
     //                                                                           Attribute
     //                                                                           =========
     private int quantity = MAX_QUANTITY;
-    private Integer salesProceeds; // null allowed: until first purchase
+    private int salesProceeds;
 
     // ===================================================================================
     //                                                                         Constructor
@@ -151,8 +151,8 @@ public class TicketBooth {
     // TODO matsumoto [へんじ] ほとんど必要ないと言えると思いますので int にしちゃっても良いレベルです。 by jflute (2026/11/08)
     // あえて出すなら、「未購入の状態」と「購入したけど0円(0円商品がある場合)」を区別できることってくらいですね。
     // それを区別する必要はほぼないでしょうし、必要であればそれは別のことで表現してもよいでしょうし。
-    private void calculateSalesProceeds(Integer salesProceeds, int dayPrice) {
-        if (salesProceeds != null) { // second or more purchase
+    private void calculateSalesProceeds(int salesProceeds, int dayPrice) {
+        if (salesProceeds != 0) { // second or more purchase
             salesProceeds = salesProceeds + dayPrice;
         } else { // first purchase
             salesProceeds = dayPrice;
@@ -184,7 +184,7 @@ public class TicketBooth {
         return quantity;
     }
 
-    public Integer getSalesProceeds() {
+    public int getSalesProceeds() {
         return salesProceeds;
     }
 }
