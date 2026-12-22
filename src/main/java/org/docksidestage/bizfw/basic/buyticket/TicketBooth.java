@@ -141,6 +141,7 @@ public class TicketBooth {
 
     // ここも上記と同じ懸念点。
     private void checkHandedMoney(int handedMoney, int dayPrice) {
+        // 同じエラー処理を別クラスでも読み込める？エラー処理はまとめた方が良さそうな...でも責務的に 2026/12/22
         if (handedMoney < dayPrice) {
             throw new TicketShortMoneyException("Short money: " + handedMoney);
         }
