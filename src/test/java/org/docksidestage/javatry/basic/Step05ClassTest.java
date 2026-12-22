@@ -260,6 +260,8 @@ public class Step05ClassTest extends PlainTestCase {
         TicketBooth booth = new TicketBooth();
         Ticket oneDayPassport = booth.buyOneDayPassport(10000);
         showTicketIfNeeds(oneDayPassport);
+        // TODO matsumoto 元々のjavatryが10000になってて落ちる罠になってた by jflute (2026/12/22)
+        // まあ、20000に直しちゃってくださいm(_ _)m。
 //        TicketBuyResult buyResult = booth.buyTwoDayPassport(10000);
 //        Ticket twoDayPassport = buyResult.getTicket();
 //        showTicketIfNeeds(twoDayPassport);
@@ -275,6 +277,7 @@ public class Step05ClassTest extends PlainTestCase {
         }
     }
 
+    // TODO jflute 次、新しいところここから (2026/12/22)
     // ===================================================================================
     //                                                                           Good Luck
     //                                                                           =========

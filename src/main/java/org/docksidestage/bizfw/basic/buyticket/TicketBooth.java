@@ -34,7 +34,7 @@ package org.docksidestage.bizfw.basic.buyticket;
 // 今の仕事でしか得られないものもある。それを得られる内に得ておく。
 // 今目の前の仕事を最大限やること、最大限って実は大変。
 //
-// TODO done matsumoto [読み物課題] まず何より、目の前の道具を使いこなしてください by jflute (2026/11/26)
+// done matsumoto [読み物課題] まず何より、目の前の道具を使いこなしてください by jflute (2026/11/26)
 // https://jflute.hatenadiary.jp/entry/20180223/mastercurrent
 //
 // 悩む時間がもったいない、という考え方。
@@ -44,7 +44,7 @@ package org.docksidestage.bizfw.basic.buyticket;
 // o 終わりにするスピード (インプット深堀りする時間を入れ込められるように)
 // o システム全体の仕組みやビジネスの把握度 (範囲の広さ)
 //
-// TODO done matsumoto [読み物課題]プライベートで一切勉強しなくても優秀になる七つのコツ by jflute (2026/11/26)
+// done matsumoto [読み物課題]プライベートで一切勉強しなくても優秀になる七つのコツ by jflute (2026/11/26)
 // https://jflute.hatenadiary.jp/entry/20180911/outofprivate
 //
 // $深堀りってどこまで？ (まつもとさんの特徴からすると、どこまで深ぼっちゃう)
@@ -102,7 +102,7 @@ public class TicketBooth {
      * @return Ticket 戻り値をvoidからTicketに変更し、お金がくれたら購入してTicketを返すようにした
      */
     public Ticket buyOneDayPassport(Integer handedMoney) {
-        // TODO done matsumoto 再利用し過ぎし過ぎないの話をしましたが、トレーニングために積極的リファクタリング！ by jflute (2026/11/08)
+        // done matsumoto 再利用し過ぎし過ぎないの話をしましたが、トレーニングために積極的リファクタリング！ by jflute (2026/11/08)
         // OneDayPassport, TwoDayPassport で処理の流れが全く同じなので、流れを再利用してみましょう。
         // 何か処理の順番が変更になったとき、OneDay/TwoDay両方直すのではなく、一箇所直すだけで済むように。
         buyPassport(handedMoney, ONE_DAY_PRICE);
@@ -118,7 +118,53 @@ public class TicketBooth {
         return new TicketBuyResult(handedMoney);
     }
 
-    // TODO jflute リファクタリングで処理をまとめようとしたが、ここは基本型のラッパークラスでまとめちゃってもいい？懸念点はある？ by r.matsumoto (2026/11/25)
+    // done jflute リファクタリングで処理をまとめようとしたが、ここは基本型のラッパークラスでまとめちゃってもいい？懸念点はある？ by r.matsumoto (2026/11/25)
+    // まず、intで統一で全然問題ない場面。現場でIntegerが使われている場面は...
+    // DBの値を取る時など。NotNull制約がついてない、もしくは、SQLで取捨選択。
+    // 値がないという状態をintで受け取ると0になっちゃう。それは紛らわしくて危ない。
+    // 外部の値を受け取るときなんかは、null受け入れられる型で扱うほうが無難だったり。
+    // あと、JSONの値をやり取りする項目。
+    // 何かしらのアクシデントで値がなくなったときに、デフォルトの0で動くのはつらい。
+    /*
+@Required
+public Integer productId;
+@Required
+public Boolean isXxx;
+     */
+    // $ラッパーで受け取った後、どこまでラッパーでいつづけるか？
+    // これに関しては、チームポリシー次第ではあって、どっちでいいレベルにはなる。
+    // ただ、あんまり無駄に変換しまくると、int to IntegerのときにnewInstanceされちゃう。
+    // なので、jfluteは最初Integerなのであれば、そのままIntegerにすることが多い。
+    //
+    // 内部の salesProceeds は全然intで問題ないケース。
+    // あえて言うなら売れてない状態を示すけど、それもレアだし、別の方法もある。
+    // TODO matsumoto publicのbuyメソッドのhandedMoney引数の型を統一しましょう by jflute (2026/12/22)
+    // TODO matsumoto publicのbuyとprivateのbuyを区別する小テクニック... by jflute (2026/12/22)
+    // buy始まりのメソッド名がかぶって若干わかりにくいのと、会話上区別しやすいようにってので、
+    // e.g. doBuyPassport(), internalBuyPassport(), privateBuyPassport()
+    // 何かしらprefixを変えて、区別するやり方(慣習)がある。
+    // jfluteは、do...() をよく使う。
+    //
+    // #1on1: $そういえば引数の数の違いで区別するやり方ってあったような？ (2026/12/22)
+    // オーバーロード。オーバーロードも場面によっては良い手段になる。
+    // ただ、メソッドのやることが違うのにオーバーロードで表現しちゃうとわかりづらくなるので注意。
+    // オーバーロードは、呼び出し側が引数の違いでメソッドの有無を意識しなくてもいい場面で使いたい。
+    //
+    // このケースは迷う:
+    //  private void buyPassport(Integer handedMoney, int DAY_PRICE){
+    //  private void buyPassport(Integer handedMoney, int DAY_PRICE, XxxOption option){
+    // 呼び分けを若干意識するけど、内部の処理は要は同じで、呼び出し側の区別としてそこまで強くないので...
+    // オーバーロードかも...
+    //
+    // これだったらオーバーロードしないかも:
+    //  private void buyPassport(Integer handedMoney, int DAY_PRICE){ // for A
+    //  private void buyPassport(Integer handedMoney, XxxOption option){ // for B
+    // さっきのoptionが追加されただけの場合でも、こういう風にちょいニュアンスが違う箇所があるのであれば、
+    // あまりオーバーロードは積極的に使わないかも。
+    // 線引は曖昧でケースバイケースではある。
+    // ただ、オーバーロードしすぎ (オーバーロードが向いてない) 場面で使われるケースが一番つらいので、
+    // それを避けるのに、ちょっと怪しいなと思ったらもうオーバーロードは使わない。
+    //
     private void buyPassport(Integer handedMoney, int DAY_PRICE){
         quantityExist(quantity);
         checkHandedMoney(handedMoney, DAY_PRICE);
@@ -126,7 +172,7 @@ public class TicketBooth {
         calculateSalesProceeds(salesProceeds, DAY_PRICE);
     }
 
-    // TODO done matsumoto 切り出したメソッドたちは公開する必要がないのでpublicではなくprivateで by jflute (2026/11/08)
+    // done matsumoto 切り出したメソッドたちは公開する必要がないのでpublicではなくprivateで by jflute (2026/11/08)
 
     // ここはcheck, existという単語に近いものを使うのだったらbooleanでも良いかと思ったが、booleanを使う用途が無い
     // TODO matsumoto [ふぉろー] booleanを戻すまでもなくここで例外throwで十分なのでそれでGoodです by jflute (2026/11/08)
@@ -148,10 +194,11 @@ public class TicketBooth {
     }
 
     // そもそもsalesProceedsをIntegerで持つ必要はあるのか？intとかあればunsigned intにしておけば初期値が0になるしクラスを合わせなくていい気がする
-    // TODO matsumoto [へんじ] ほとんど必要ないと言えると思いますので int にしちゃっても良いレベルです。 by jflute (2026/11/08)
+    // done matsumoto [へんじ] ほとんど必要ないと言えると思いますので int にしちゃっても良いレベルです。 by jflute (2026/11/08)
     // あえて出すなら、「未購入の状態」と「購入したけど0円(0円商品がある場合)」を区別できることってくらいですね。
     // それを区別する必要はほぼないでしょうし、必要であればそれは別のことで表現してもよいでしょうし。
     private void calculateSalesProceeds(int salesProceeds, int dayPrice) {
+        // TODO matsumoto せっかくの警告をしっかり読んで、修正してみましょう (不具合がある) by jflute (2026/12/22)
         if (salesProceeds != 0) { // second or more purchase
             salesProceeds = salesProceeds + dayPrice;
         } else { // first purchase
